@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUK's Autorepair – Ihre Garage in Muri AG</title>
+  <meta name="description" content="HUK's Autorepair in Muri AG – Reparaturen, Service, Reifenwechsel und Ersatzfahrzeuge. Ihr zuverlässiger Garagenpartner im Aargau." />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── TOKENS ────────────────────────────────────────────── */
+    :root {
+      --ink:       #111210;
+      --ink2:      #3a3b38;
+      --smoke:     #f2f1ee;
+      --white:     #ffffff;
+      --red:    #7B241C;
+      --red-dk: #A93226;
+      --border:    #e0deda;
+      --display:   'Barlow Condensed', sans-serif;
+      --body:      'Barlow', sans-serif;
+    }
+
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(17,18,16,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: #C0392B;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon svg { color: #fff; }
+    .nav-logo-name {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .nav-logo-sub {
+      font-size: 10px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: #C0392B;
+      color: #fff !important;
+      font-weight: 600 !important;
+      padding: 9px 20px;
+      border-radius: 5px;
+      transition: background 0.15s !important;
+    }
+    .nav-cta:hover { background: #A93226 !important; color: #fff !important; }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────── */
+    .hero {
+      background: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal red stripe – the signature element */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: -60px;
+      width: 520px;
+      height: 100%;
+      background: #C0392B;
+      clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* Subtle grid texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C0392B;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: #C0392B;
+      border-radius: 1px;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #C0392B;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #C0392B;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      padding: 14px 26px;
+      border-radius: 5px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-red:hover { background: #A93226; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 13px 22px;
+      border-radius: 5px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+    /* Hero info card */
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 32px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card-title {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C0392B;
+      margin-bottom: 20px;
+    }
+    .hero-card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 14px;
+    }
+    .hero-card-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-card-icon {
+      color: #C0392B;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .hero-card-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .hero-card-val {
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    /* ── STRIP ─────────────────────────────────────────────── */
+    .strip {
+      background: #C0392B;
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .strip-item svg { opacity: 0.7; }
+
+    /* ── SECTIONS ───────────────────────────────────────────── */
+    section { padding: 96px 48px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #A93226;
+      margin-bottom: 14px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: #A93226;
+      border-radius: 1px;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-size: 16px;
+      color: var(--ink2);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 56px;
+    }
+
+    /* ── LEISTUNGEN ─────────────────────────────────────────── */
+    #leistungen { background: var(--smoke); }
+
+    .leistungen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .leistung-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 28px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .leistung-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: #C0392B;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+    .leistung-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .leistung-card:hover::after { transform: scaleX(1); }
+
+    .leistung-icon {
+      width: 48px; height: 48px;
+      background: #FDEDEC;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      color: #A93226;
+    }
+    .leistung-card h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .leistung-card p {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    /* ── ERSATZFAHRZEUG ─────────────────────────────────────── */
+    #ersatz {
+      background: var(--ink);
+      padding: 96px 48px;
+    }
+    .ersatz-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .ersatz-text .section-title { color: var(--white); }
+    .ersatz-text .section-lead  { color: rgba(255,255,255,0.55); }
+    .ersatz-text .section-eyebrow { color: #C0392B; }
+    .ersatz-text .section-eyebrow::before { background: #C0392B; }
+
+    .ersatz-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ersatz-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .ersatz-check {
+      width: 24px; height: 24px;
+      background: rgba(192,57,43,0.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #C0392B;
+    }
+    .ersatz-feature-text {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+    .ersatz-feature-text strong {
+      display: block;
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .ersatz-visual {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+      min-height: 280px;
+    }
+    .ersatz-big-icon {
+      width: 80px; height: 80px;
+      background: rgba(192,57,43,0.10);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #C0392B;
+    }
+    .ersatz-visual-title {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .ersatz-visual-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      max-width: 240px;
+    }
+    .ersatz-tag {
+      background: rgba(192,57,43,0.12);
+      border: 1px solid rgba(192,57,43,0.35);
+      color: #C0392B;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── ÜBER UNS ───────────────────────────────────────────── */
+    #ueber { background: var(--white); }
+    .ueber-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .ueber-text p {
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .ueber-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .ueber-stat {
+      padding: 28px 24px;
+      background: var(--smoke);
+    }
+    .ueber-stat:nth-child(2) { background: var(--white); }
+    .ueber-stat:nth-child(3) { background: var(--white); }
+    .ueber-stat:nth-child(4) { background: var(--smoke); }
+    .ueber-stat-num {
+      font-family: var(--display);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .ueber-stat-num span { color: #A93226; }
+    .ueber-stat-label {
+      font-size: 12px;
+      color: var(--ink2);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* ── ÖFFNUNGSZEITEN ─────────────────────────────────────── */
+    #oeffnung { background: var(--smoke); }
+    .oeffnung-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .oeffnung-table {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .oz-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .oz-row:last-child { border-bottom: none; }
+    .oz-row.today { background: #FEF0EF; }
+    .oz-day { font-weight: 600; color: var(--ink); }
+    .oz-time { color: var(--ink2); font-variant-numeric: tabular-nums; }
+    .oz-closed { color: #aaa; font-style: italic; }
+
+    .kontakt-card {
+      background: var(--ink);
+      border-radius: 10px;
+      padding: 36px 32px;
+      color: var(--white);
+    }
+    .kontakt-card-title {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+    .kontakt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kontakt-row:last-child { margin-bottom: 0; }
+    .kontakt-icon {
+      width: 36px; height: 36px;
+      background: rgba(192,57,43,0.10);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: #C0392B;
+      flex-shrink: 0;
+    }
+    .kontakt-label {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .kontakt-val {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+    .kontakt-val a {
+      color: #C0392B;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .kontakt-val a:hover { text-decoration: underline; }
+
+    /* ── KONTAKT FORM ───────────────────────────────────────── */
+    #kontakt { background: var(--white); }
+    .kontakt-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--smoke);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: var(--body);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      resize: vertical;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #A93226;
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+      background: var(--white);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #aaa; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-submit {
+      background: #C0392B;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 13px 28px;
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: #A93226; transform: translateY(-1px); }
+
+    .form-note {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+    .form-success {
+      display: none;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 14px;
+    }
+
+    .form-info-box {
+      background: var(--smoke);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .form-info-box h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .form-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--ink2);
+    }
+    .form-info-item svg { color: #A93226; flex-shrink: 0; margin-top: 2px; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .footer-logo-icon {
+      width: 28px; height: 28px;
+      background: #C0392B;
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .footer-logo-name {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: rgba(17,18,16,0.98);
+        padding: 24px;
+        gap: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .hero { padding: 100px 24px 60px; min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-card { display: none; }
+
+      section { padding: 64px 24px; }
+      #ersatz { padding: 64px 24px; }
+
+      .leistungen-grid { grid-template-columns: 1fr; }
+      .ersatz-inner { grid-template-columns: 1fr; gap: 40px; }
+      .ueber-grid { grid-template-columns: 1fr; gap: 40px; }
+      .oeffnung-grid { grid-template-columns: 1fr; gap: 32px; }
+      .kontakt-form-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .strip { padding: 16px 24px; gap: 20px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn-red:hover, .btn-ghost:hover, .form-submit:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+          <circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="nav-logo-name">HUK's Autorepair</span>
+        <span class="nav-logo-sub">Muri AG</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ersatz">Ersatzfahrzeug</a></li>
+      <li><a href="#ueber">Über uns</a></li>
+      <li><a href="#oeffnung">Öffnungszeiten</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Ihre Garage in Muri AG</div>
+        <h1>Ihr Auto<br>in <em>guten<br>Händen.</em></h1>
+        <p class="hero-lead">
+          Reparaturen, Service und Reifenwechsel – schnell, fair und mit dem
+          persönlichen Touch einer Familienwerkstatt. Und wenn Ihr Auto bei uns ist,
+          fahren Sie trotzdem weiter.
+        </p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn-red">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16.92z"/></svg>
+            Jetzt anrufen
+          </a>
+          <a href="#leistungen" class="btn-ghost">
+            Leistungen ansehen →
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">Kontakt & Lage</div>
+        <div class="hero-card-row">
+          <svg class="hero-card-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.92z"/></svg>
+          <div>
+            <div class="hero-card-label">Telefon</div>
+            <div class="hero-card-val">+41 56 633 33 88</div>
+          </div>
+        </div>
+        <div class="hero-card-row">
+          <svg class="hero-card-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="hero-card-label">Adresse</div>
+            <div class="hero-card-val">Pilatusstrasse 37<br>5630 Muri AG</div>
+          </div>
+        </div>
+        <div class="hero-card-row">
+          <svg class="hero-card-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <div class="hero-card-label">Öffnungszeiten</div>
+            <div class="hero-card-val">Mo–Fr 07:30–12:00<br>& 13:30–17:30</div>
+          </div>
+        </div>
+        <div class="hero-card-row">
+          <svg class="hero-card-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          <div>
+            <div class="hero-card-label">Ersatzfahrzeug</div>
+            <div class="hero-card-val">Verfügbar während Reparatur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Schnelle Terminvergabe
+    </div>
+    <div class="strip-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Faire Preise
+    </div>
+    <div class="strip-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Ersatzfahrzeug inklusive
+    </div>
+    <div class="strip-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Region Muri & Freiamt
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Was wir anbieten</div>
+        <h2 class="section-title">Unsere Leistungen</h2>
+        <p class="section-lead">Vom kleinen Service bis zur grossen Reparatur – wir kümmern uns um Ihr Fahrzeug mit dem Know-how einer erfahrenen Werkstatt.</p>
+      </div>
+      <div class="leistungen-grid reveal">
+        <div class="leistung-card">
+          <div class="leistung-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Reparaturen</h3>
+          <p>Motorschaden, Bremsen, Getriebe, Elektrik – wir diagnostizieren präzise und reparieren zuverlässig. Keine Überraschungen bei der Rechnung.</p>
+        </div>
+        <div class="leistung-card">
+          <div class="leistung-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Service & Wartung</h3>
+          <p>Regelmässige Services halten Ihr Auto in Topform. Ölwechsel, Filterwechsel, Inspektion – alles nach Herstellervorgabe.</p>
+        </div>
+        <div class="leistung-card">
+          <div class="leistung-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Reifenwechsel</h3>
+          <p>Sommer- auf Winterreifen oder umgekehrt – schnell, sicher und mit fachgerechter Einlagerung. Terminbuchung auch kurzfristig möglich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERSATZFAHRZEUG -->
+  <section id="ersatz">
+    <div class="ersatz-inner">
+      <div class="ersatz-text reveal">
+        <div class="section-eyebrow">Kein Stress ohne Auto</div>
+        <h2 class="section-title" style="color:var(--white)">Ersatzfahrzeug<br>inklusive.</h2>
+        <p class="section-lead" style="color:rgba(255,255,255,0.55); margin-bottom: 36px;">Ihr Alltag soll nicht leiden, nur weil Ihr Auto in der Werkstatt ist. Wir stellen Ihnen während der Reparatur ein Ersatzfahrzeug zur Verfügung.</p>
+        <div class="ersatz-features">
+          <div class="ersatz-feature">
+            <div class="ersatz-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="ersatz-feature-text">
+              <strong>Verfügbar während der gesamten Reparaturzeit</strong>
+              Damit Sie mobil bleiben – zur Arbeit, zu Terminen, im Alltag.
+            </div>
+          </div>
+          <div class="ersatz-feature">
+            <div class="ersatz-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="ersatz-feature-text">
+              <strong>Einfache Übergabe direkt bei uns</strong>
+              Kein Umweg, kein Aufwand – Sie geben Ihr Auto ab und nehmen das Ersatzfahrzeug gleich mit.
+            </div>
+          </div>
+          <div class="ersatz-feature">
+            <div class="ersatz-check">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="ersatz-feature-text">
+              <strong>Einfach bei Terminvereinbarung anfragen</strong>
+              Wir reservieren das Fahrzeug für Sie – sprechen Sie uns bei der Buchung an.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ersatz-visual reveal">
+        <div class="ersatz-big-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+            <circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="ersatz-tag">Ersatzfahrzeug Service</div>
+        <div class="ersatz-visual-title">Einfach<br>weiterfahren.</div>
+        <div class="ersatz-visual-sub">Verfügbar während Ihres Werkstattaufenthalts – auf Anfrage bei der Terminbuchung.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER UNS -->
+  <section id="ueber">
+    <div class="section-inner">
+      <div class="ueber-grid">
+        <div class="ueber-text reveal">
+          <div class="section-eyebrow">Wer wir sind</div>
+          <h2 class="section-title">Eine Werkstatt,<br>der man vertraut.</h2>
+          <p>HUK's Autorepair ist Ihre persönliche Anlaufstelle für alles rund ums Auto in Muri und dem Freiamt. Als unabhängige Werkstatt arbeiten wir für Sie – nicht für Konzernvorgaben.</p>
+          <p>Bei uns gibt es keine anonymen Schalter. Sie sprechen direkt mit dem Mechaniker, der an Ihrem Fahrzeug arbeitet. Das schafft Vertrauen – und das spürt man.</p>
+          <p>Egal ob älteres Fahrzeug oder Neumodell, egal ob kleiner Service oder komplexe Reparatur: Wir gehen jeden Auftrag mit dem gleichen Anspruch an.</p>
+        </div>
+        <div class="ueber-stats reveal">
+          <div class="ueber-stat">
+            <div class="ueber-stat-num">Mo–Fr<span>.</span></div>
+            <div class="ueber-stat-label">Für Sie geöffnet</div>
+          </div>
+          <div class="ueber-stat">
+            <div class="ueber-stat-num">100<span>%</span></div>
+            <div class="ueber-stat-label">Transparente Kommunikation</div>
+          </div>
+          <div class="ueber-stat">
+            <div class="ueber-stat-num">1<span>×</span></div>
+            <div class="ueber-stat-label">Anlaufstelle für alles</div>
+          </div>
+          <div class="ueber-stat">
+            <div class="ueber-stat-num">Muri<span>.</span></div>
+            <div class="ueber-stat-label">Lokal verwurzelt im Freiamt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖFFNUNGSZEITEN -->
+  <section id="oeffnung">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Wann wir da sind</div>
+        <h2 class="section-title">Öffnungszeiten</h2>
+        <p class="section-lead">Wir sind für Sie da – von Montag bis Freitag. Für dringende Anfragen können Sie uns jederzeit anrufen.</p>
+      </div>
+      <div class="oeffnung-grid reveal">
+        <div class="oeffnung-table">
+          <div class="oz-row">
+            <span class="oz-day">Montag</span>
+            <span class="oz-time">07:30–12:00 / 13:30–17:30</span>
+          </div>
+          <div class="oz-row today">
+            <span class="oz-day">Dienstag ★</span>
+            <span class="oz-time">07:30–12:00 / 13:30–17:30</span>
+          </div>
+          <div class="oz-row">
+            <span class="oz-day">Mittwoch</span>
+            <span class="oz-time">07:30–12:00 / 13:30–17:30</span>
+          </div>
+          <div class="oz-row">
+            <span class="oz-day">Donnerstag</span>
+            <span class="oz-time">07:30–12:00 / 13:30–17:30</span>
+          </div>
+          <div class="oz-row">
+            <span class="oz-day">Freitag</span>
+            <span class="oz-time">07:30–12:00 / 13:30–17:30</span>
+          </div>
+          <div class="oz-row">
+            <span class="oz-day">Samstag</span>
+            <span class="oz-closed">Geschlossen</span>
+          </div>
+          <div class="oz-row">
+            <span class="oz-day">Sonntag</span>
+            <span class="oz-closed">Geschlossen</span>
+          </div>
+        </div>
+        <div class="kontakt-card">
+          <div class="kontakt-card-title">Direkt Kontakt</div>
+          <div class="kontakt-row">
+            <div class="kontakt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="kontakt-label">Telefon</div>
+              <div class="kontakt-val"><a href="tel:+41566333388">+41 56 633 33 88</a></div>
+            </div>
+          </div>
+          <div class="kontakt-row">
+            <div class="kontakt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="kontakt-label">Adresse</div>
+              <div class="kontakt-val">Pilatusstrasse 37, 5630 Muri AG</div>
+            </div>
+          </div>
+          <div class="kontakt-row">
+            <div class="kontakt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+            </div>
+            <div>
+              <div class="kontakt-label">Online</div>
+              <div class="kontakt-val"><a href="#kontakt">Kontaktformular nutzen →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT FORMULAR -->
+  <section id="kontakt">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Schreiben Sie uns</div>
+        <h2 class="section-title">Termin anfragen</h2>
+        <p class="section-lead">Teilen Sie uns Ihr Anliegen mit – wir melden uns so schnell wie möglich bei Ihnen.</p>
+      </div>
+      <div class="kontakt-form-grid reveal">
+        <div>
+          <form id="contact-form" action="https://formspree.io/f/IHRE_FORM_ID" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Vorname</label>
+                <input type="text" name="vorname" placeholder="Hans" required />
+              </div>
+              <div class="form-group">
+                <label>Nachname</label>
+                <input type="text" name="nachname" placeholder="Müller" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Telefon</label>
+              <input type="tel" name="telefon" placeholder="+41 79 000 00 00" />
+            </div>
+            <div class="form-group">
+              <label>E-Mail</label>
+              <input type="email" name="email" placeholder="hans@beispiel.ch" required />
+            </div>
+            <div class="form-group">
+              <label>Ihr Fahrzeug</label>
+              <input type="text" name="fahrzeug" placeholder="z.B. VW Golf, AG 12345" />
+            </div>
+            <div class="form-group">
+              <label>Anliegen</label>
+              <select name="anliegen">
+                <option value="">Bitte wählen…</option>
+                <option>Reparatur</option>
+                <option>Service / Wartung</option>
+                <option>Reifenwechsel</option>
+                <option>Ersatzfahrzeug anfragen</option>
+                <option>Anderes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nachricht</label>
+              <textarea name="nachricht" rows="4" placeholder="Beschreiben Sie kurz Ihr Anliegen…"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Anfrage absenden →</button>
+            <p class="form-note">Wir antworten in der Regel innerhalb eines Werktages.</p>
+            <div class="form-success" id="form-success">
+              ✓ Ihre Anfrage wurde gesendet. Wir melden uns bald bei Ihnen!
+            </div>
+          </form>
+        </div>
+        <div class="form-info-box">
+          <h3>Lieber direkt anrufen?</h3>
+          <div class="form-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.92z"/></svg>
+            Rufen Sie uns an unter <strong>+41 56 633 33 88</strong> – wir sind Mo–Fr von 07:30 bis 17:30 Uhr für Sie erreichbar.
+          </div>
+          <div class="form-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Oder besuchen Sie uns direkt: <strong>Pilatusstrasse 37, 5630 Muri AG</strong>
+          </div>
+          <div class="form-info-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+            Vergessen Sie nicht: Bei jeder Reparatur steht Ihnen auf Anfrage ein <strong>Ersatzfahrzeug</strong> zur Verfügung.
+          </div>
+          <div style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
+            <div style="font-size: 12px; color: #aaa; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Auf der Karte finden</div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2706.8!2d8.3348!3d47.2754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPilatusstrasse+37%2C+5630+Muri!5e0!3m2!1sde!2sch!4v1"
+              width="100%"
+              height="180"
+              style="border:0; border-radius: 6px; filter: grayscale(30%);"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">
+      <div class="footer-logo-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+          <circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>
+        </svg>
+      </div>
+      <span class="footer-logo-name">HUK's Autorepair</span>
+    </a>
+    <span class="footer-copy">© 2025 HUK's Autorepair, Muri AG. Alle Rechte vorbehalten.</span>
+    <ul class="footer-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#oeffnung">Öffnungszeiten</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // ── BURGER MENU ──────────────────────────────────────────
+    const burger = document.getElementById('nav-burger');
+    const navLinks = document.getElementById('nav-links');
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ── SCROLL REVEAL ────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── HEUTE MARKIEREN ──────────────────────────────────────
+    const days = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.oz-day').forEach(el => {
+      if (el.textContent.startsWith(today)) {
+        el.closest('.oz-row').classList.add('today');
+        el.textContent = today + ' ★';
+      } else {
+        el.closest('.oz-row').classList.remove('today');
+      }
+    });
+
+    // ── FORM HANDLING ────────────────────────────────────────
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Wird gesendet…';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          document.getElementById('form-success').style.display = 'block';
+          btn.textContent = 'Gesendet ✓';
+        } else {
+          btn.textContent = 'Fehler – bitte nochmals versuchen';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Fehler – bitte nochmals versuchen';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
